@@ -5,23 +5,20 @@ import SectionTag from '@/components/ui/SectionTag'
 import FadeUp from '@/components/ui/FadeUp'
 import ProcessSection from '@/components/home/ProcessSection'
 import CTASection from '@/components/home/CTASection'
-import { siteUrl } from '@/lib/seo'
+import { pageSocialMetadata, siteUrl } from '@/lib/seo'
 
 const pagePath = '/website-development-pune'
 const pageUrl = `${siteUrl}${pagePath}`
 
+const pageTitle = 'Website Development Company in Pune | Code Beacons Technologies'
+const pageDescription =
+  'Website and web application development in Pune by a senior-led team in Pimpri Chinchwad. Fast, SEO-ready Next.js and React websites, business portals, and .NET web apps. Free 30-minute consultation.'
+
 export const metadata: Metadata = {
-  title: { absolute: 'Website Development Company in Pune | Code Beacons Technologies' },
-  description:
-    'Website and web application development in Pune by a senior-led team in Pimpri Chinchwad. Fast, SEO-ready Next.js and React websites, business portals, and .NET web apps. Free 30-minute consultation.',
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: { canonical: pagePath },
-  openGraph: {
-    type: 'website',
-    url: pageUrl,
-    title: 'Website Development Company in Pune | Code Beacons Technologies',
-    description:
-      'Senior-led website and web application development in Pune. SEO-ready Next.js, React, and .NET builds with one accountable technical lead.',
-  },
+  ...pageSocialMetadata(pagePath, pageTitle, pageDescription),
 }
 
 const offerings = [

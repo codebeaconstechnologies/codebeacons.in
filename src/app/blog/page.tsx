@@ -1,15 +1,20 @@
 import type { Metadata } from 'next'
+import { pageSocialMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { getBlogPosts } from '@/lib/blogs'
 import SectionTag from '@/components/ui/SectionTag'
 import FadeUp from '@/components/ui/FadeUp'
 import BlogCard from '@/components/blog/BlogCard'
 
+const pageTitle = 'Insights & Tech Updates'
+const pageDescription =
+  'Practical insights on software development, AI, cloud solutions, and technology strategy from the Code Beacons Technologies team. Written by engineers, for decision-makers.'
+
 export const metadata: Metadata = {
-  title: 'Insights & Tech Updates',
-  description:
-    'Practical insights on software development, AI, cloud solutions, and technology strategy from the Code Beacons Technologies team. Written by engineers, for decision-makers.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: '/blog' },
+  ...pageSocialMetadata('/blog', `${pageTitle} | Code Beacons Technologies`, pageDescription),
 }
 
 export default function BlogListPage() {

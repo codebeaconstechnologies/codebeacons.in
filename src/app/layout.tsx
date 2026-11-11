@@ -50,7 +50,7 @@ export const metadata: Metadata = {
       'Expert software development, cloud solutions, and IT consulting in Pune. Proven team delivering scalable technology for enterprises and startups.',
     images: [
       {
-        url: '/images/og-default.png',
+        url: '/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Code Beacons Technologies',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Code Beacons Technologies | Software Development Pune',
     description: 'Expert software development, cloud solutions, and IT consulting in Pune.',
-    images: ['/images/og-default.png'],
+    images: ['/opengraph-image'],
   },
   robots: {
     index: true,

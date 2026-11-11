@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageSocialMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { Mail, MessageSquare, Clock, CheckCircle } from 'lucide-react'
 import SectionTag from '@/components/ui/SectionTag'
@@ -6,11 +7,15 @@ import FadeUp from '@/components/ui/FadeUp'
 import ContactForm from '@/components/contact/ContactForm'
 import ContactInfo from '@/components/contact/ContactInfo'
 
+const pageTitle = 'Contact Us | Get a Free Consultation'
+const pageDescription =
+  'Contact Code Beacons Technologies for a free software development consultation. Reach us at hrteam@codebeacons.in or visit us in Pimpri Chinchwad, Pune. Response within 24 hours.'
+
 export const metadata: Metadata = {
-  title: 'Contact Us | Get a Free Consultation',
-  description:
-    'Contact Code Beacons Technologies for a free software development consultation. Reach us at hrteam@codebeacons.in or visit us in Pimpri Chinchwad, Pune. Response within 24 hours.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: '/contact' },
+  ...pageSocialMetadata('/contact', `${pageTitle} | Code Beacons Technologies`, pageDescription),
 }
 
 const breadcrumbSchema = {
@@ -28,11 +33,13 @@ const localBusinessSchema = {
   name: 'Code Beacons Technologies',
   url: 'https://codebeacons.in',
   email: 'hrteam@codebeacons.in',
+  telephone: '+91-8149105574',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Pimpri Chinchwad',
     addressLocality: 'Pune',
     addressRegion: 'Maharashtra',
+    postalCode: '411018',
     addressCountry: 'IN',
   },
   sameAs: [

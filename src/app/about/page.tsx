@@ -1,15 +1,20 @@
 import type { Metadata } from 'next'
+import { pageSocialMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import SectionTag from '@/components/ui/SectionTag'
 import FadeUp from '@/components/ui/FadeUp'
 import CTASection from '@/components/home/CTASection'
 
+const pageTitle = 'About Us | Senior Software Engineers in Pune'
+const pageDescription =
+  'Code Beacons Technologies is a Pune-based engineering team delivering enterprise .NET, Azure, and full-stack solutions. Every engagement is technically led by a 10+ year engineer.'
+
 export const metadata: Metadata = {
-  title: 'About Us | Senior Software Engineers in Pune',
-  description:
-    'Code Beacons Technologies is a Pune-based engineering team delivering enterprise .NET, Azure, and full-stack solutions. Every engagement is technically led by a 10+ year engineer.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: '/about' },
+  ...pageSocialMetadata('/about', `${pageTitle} | Code Beacons Technologies`, pageDescription),
 }
 
 const standards = [

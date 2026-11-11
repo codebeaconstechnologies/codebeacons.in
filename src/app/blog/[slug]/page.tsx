@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://codebeacons.in'
 
   return {
-    title: post.title,
+    title: { absolute: `${post.seoTitle} | Code Beacons` },
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {

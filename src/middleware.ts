@@ -1,3 +1,5 @@
+// Kept as middleware.ts (deprecated in Next 16, still supported) rather than proxy.ts:
+// OpenNext runs proxy.ts as Node.js middleware, which is experimental on Cloudflare.
 import { NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {

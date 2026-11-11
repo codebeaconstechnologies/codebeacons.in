@@ -5,6 +5,7 @@ module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://codebeacons.in',
   generateRobotsTxt: true,
   generateIndexSitemap: false,
+  autoLastmod: false,
   changefreq: 'weekly',
   priority: 0.7,
   sitemapSize: 7000,

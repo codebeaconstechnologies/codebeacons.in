@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageSocialMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import ServiceDetail from '@/components/services/ServiceDetail'
 import SectionTag from '@/components/ui/SectionTag'
@@ -6,11 +7,15 @@ import FadeUp from '@/components/ui/FadeUp'
 import ProcessSection from '@/components/home/ProcessSection'
 import CTASection from '@/components/home/CTASection'
 
+const pageTitle = 'Software Development & IT Services in Pune'
+const pageDescription =
+  'Explore Code Beacons Technologies\' full range of services: custom software development, cloud migration, IT consulting, cybersecurity, mobile apps, and AI analytics. Based in Pune, serving India.'
+
 export const metadata: Metadata = {
-  title: 'Software Development & IT Services in Pune',
-  description:
-    'Explore Code Beacons Technologies\' full range of services: custom software development, cloud migration, IT consulting, cybersecurity, mobile apps, and AI analytics. Based in Pune, serving India.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: '/services' },
+  ...pageSocialMetadata('/services', `${pageTitle} | Code Beacons Technologies`, pageDescription),
 }
 
 const services = [

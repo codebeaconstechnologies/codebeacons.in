@@ -1,8 +1,30 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Script from 'next/script'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
+import { TURNSTILE_SITE_KEY } from '@/lib/turnstile'
+
+interface TurnstileApi {
+  render(
+    container: HTMLElement,
+    options: {
+      sitekey: string
+      callback: (token: string) => void
+      'expired-callback': () => void
+      'error-callback': () => void
+    },
+  ): string
+  reset(widgetId: string): void
+  remove(widgetId: string): void
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi
+  }
+}
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -20,6 +42,29 @@ const serviceOptions = [
 export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle')
   const [error, setError] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [honeypot, setHoneypot] = useState('')
+  const turnstileRef = useRef<HTMLDivElement>(null)
+  const widgetIdRef = useRef<string | null>(null)
+
+  const renderTurnstile = useCallback(() => {
+    if (!window.turnstile || !turnstileRef.current || widgetIdRef.current) return
+    widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      callback: setTurnstileToken,
+      'expired-callback': () => setTurnstileToken(''),
+      'error-callback': () => setTurnstileToken(''),
+    })
+  }, [])
+
+  useEffect(() => {
+    // Covers remounts where the script has already loaded.
+    renderTurnstile()
+    return () => {
+      if (widgetIdRef.current && window.turnstile) window.turnstile.remove(widgetIdRef.current)
+      widgetIdRef.current = null
+    }
+  }, [renderTurnstile])
   const [fields, setFields] = useState({
     firstName: '',
     lastName: '',
@@ -47,6 +92,11 @@ export default function ContactForm() {
       return
     }
 
+    if (!turnstileToken) {
+      setError('Please complete the verification check above the Send button.')
+      return
+    }
+
     setError('')
     setFormState('submitting')
 
@@ -54,13 +104,16 @@ export default function ContactForm() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
+        body: JSON.stringify({ ...fields, website: honeypot, turnstileToken }),
       })
       if (!res.ok) throw new Error('Submission failed')
       setFormState('success')
     } catch {
       setFormState('error')
       setError('Something went wrong. Please email us directly at hrteam@codebeacons.in')
+      // Turnstile tokens are single-use, so get a fresh one for the retry.
+      setTurnstileToken('')
+      if (widgetIdRef.current && window.turnstile) window.turnstile.reset(widgetIdRef.current)
     }
   }
 
@@ -104,7 +157,27 @@ export default function ContactForm() {
         )}
       </AnimatePresence>
 
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        strategy="afterInteractive"
+        onReady={renderTurnstile}
+      />
+
       <form onSubmit={handleSubmit} noValidate>
+        {/* Honeypot: hidden from people and assistive tech; bots that fill it are rejected. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+          <label>
+            Website
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </label>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           <div>
             <label className="block text-sm text-slate-600 mb-1.5 font-medium">
@@ -192,6 +265,8 @@ export default function ContactForm() {
             />
           </div>
         </div>
+
+        <div ref={turnstileRef} className="mb-4 min-h-[65px]" />
 
         <button
           type="submit"
