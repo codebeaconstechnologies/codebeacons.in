@@ -87,6 +87,7 @@ const organizationSchema = {
   logo: `${siteUrl}/images/logo.png`,
   description: 'Expert software development, cloud solutions, and IT consulting in Pune, India.',
   email: 'hrteam@codebeacons.in',
+  telephone: '+91-8149105574',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Pimpri Chinchwad',
@@ -126,6 +127,7 @@ const localBusinessSchema = {
   description:
     'Senior-led software development, .NET & Azure engineering, and IT consulting in Pune, India. Every project is led by a 10+ year engineer.',
   email: 'hrteam@codebeacons.in',
+  telephone: '+91-8149105574',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Pimpri Chinchwad',

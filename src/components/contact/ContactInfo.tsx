@@ -1,4 +1,4 @@
-import { Mail, MapPin, Linkedin, Instagram } from 'lucide-react'
+import { Mail, MapPin, Phone, Linkedin, Instagram } from 'lucide-react'
 
 export default function ContactInfo() {
   return (
@@ -18,6 +18,21 @@ export default function ContactInfo() {
               hrteam@codebeacons.in
             </a>
             <p className="text-slate-400 text-xs mt-1">We respond within 24 hours</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Phone */}
+      <div className="p-6 rounded-2xl bg-dark-2 border border-slate-100 hover:border-primary/20 transition-colors">
+        <div className="flex items-start gap-4">
+          <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
+            <Phone size={20} className="text-primary" />
+          </div>
+          <div>
+            <h4 className="text-slate-900 font-semibold mb-1">Call Us</h4>
+            <a href="tel:+918149105574" className="text-primary hover:underline text-sm">
+              +91 81491 05574
+            </a>
           </div>
         </div>
       </div>

@@ -101,6 +101,7 @@ const structuredData = [
       name: 'Code Beacons Technologies',
       url: siteUrl,
       email: 'hrteam@codebeacons.in',
+      telephone: '+91-8149105574',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Pimpri Chinchwad',

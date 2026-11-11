@@ -118,6 +118,15 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a
+                  href="tel:+918149105574"
+                  className="flex items-start gap-3 text-slate-500 text-sm hover:text-primary transition-colors group"
+                >
+                  <Phone size={16} className="mt-0.5 flex-shrink-0 text-primary" />
+                  <span>+91 81491 05574</span>
+                </a>
+              </li>
+              <li>
                 <div className="flex items-start gap-3 text-slate-500 text-sm">
                   <MapPin size={16} className="mt-0.5 flex-shrink-0 text-primary" />
                   <span>Pimpri Chinchwad,<br />Pune, Maharashtra</span>
