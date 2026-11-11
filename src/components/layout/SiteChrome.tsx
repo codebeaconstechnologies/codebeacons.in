@@ -1,20 +1,27 @@
-import { headers } from 'next/headers'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
+'use client'
 
-export default async function SiteChrome({ children }: { children: React.ReactNode }) {
-  const pathname = (await headers()).get('x-pathname') || ''
-  const isAdmin = pathname.startsWith('/admin')
+import { usePathname } from 'next/navigation'
 
-  if (isAdmin) {
+interface SiteChromeProps {
+  navbar: React.ReactNode
+  footer: React.ReactNode
+  children: React.ReactNode
+}
+
+// Client-side pathname check keeps the root layout static. Reading request
+// headers here forced every page to render dynamically on the Worker.
+export default function SiteChrome({ navbar, footer, children }: SiteChromeProps) {
+  const pathname = usePathname() ?? ''
+
+  if (pathname.startsWith('/admin')) {
     return <>{children}</>
   }
 
   return (
     <>
-      <Navbar />
+      {navbar}
       <main>{children}</main>
-      <Footer />
+      {footer}
     </>
   )
 }

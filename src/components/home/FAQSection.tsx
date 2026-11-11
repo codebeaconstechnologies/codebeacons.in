@@ -95,7 +95,11 @@ export default function FAQSection() {
             <Link href="/services" className="text-primary font-semibold hover:underline">
               Explore our services
             </Link>{' '}
-            to see the full range of what we offer.
+            or see our{' '}
+            <Link href="/website-development-pune" className="text-primary font-semibold hover:underline">
+              website development services in Pune
+            </Link>
+            .
           </p>
         </FadeUp>
       </div>

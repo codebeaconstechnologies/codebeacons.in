@@ -1,7 +1,19 @@
 'use client'
 
+import Image from 'next/image'
 import SectionTag from '@/components/ui/SectionTag'
 import FadeUp from '@/components/ui/FadeUp'
+
+const coreTech = [
+  { name: '.NET', src: '/images/tech/dotnetcore.svg' },
+  { name: 'C#', src: '/images/tech/csharp.svg' },
+  { name: 'Azure', src: '/images/tech/azure.svg' },
+  { name: 'SQL Server', src: '/images/tech/microsoftsqlserver.svg' },
+  { name: 'React', src: '/images/tech/react.svg' },
+  { name: 'Next.js', src: '/images/tech/nextjs.svg' },
+  { name: 'TypeScript', src: '/images/tech/typescript.svg' },
+  { name: 'Angular', src: '/images/tech/angular.svg' },
+]
 
 const stack = [
   {
@@ -22,7 +34,7 @@ const stack = [
   {
     category: 'PAYMENTS',
     color: 'text-green-700',
-    items: ['Stripe', 'Stripe Connect', 'Stripe Billing', 'PayPal REST', 'Braintree', 'Mollie', 'Adyen', 'GoCardless SEPA', 'Prime Trust', 'Synapse', 'Webhook idempotency', 'Payment reconciliation'],
+    items: ['Stripe', 'Stripe Connect', 'Stripe Billing', 'PayPal REST', 'Braintree', 'Mollie', 'Adyen', 'GoCardless SEPA', 'Webhook idempotency', 'Payment reconciliation'],
   },
   {
     category: 'MESSAGING & COMMS',
@@ -32,7 +44,7 @@ const stack = [
   {
     category: 'FRONTEND',
     color: 'text-amber-700',
-    items: ['React 18', 'Next.js 14', 'TypeScript', 'Angular 16+', 'Tailwind CSS', 'Framer Motion', 'Zustand', 'React Query'],
+    items: ['React', 'Next.js', 'TypeScript', 'Angular 16+', 'Tailwind CSS', 'Framer Motion', 'Zustand', 'React Query'],
   },
   {
     category: 'DATA & ANALYTICS',
@@ -69,6 +81,20 @@ export default function TechStackSection() {
             Every technology listed here reflects hands-on production experience — built and
             shipped on live enterprise systems, not just ticked on a skills matrix.
           </p>
+        </FadeUp>
+
+        <FadeUp className="mb-10">
+          <ul className="grid grid-cols-4 sm:grid-cols-8 gap-4">
+            {coreTech.map((tech) => (
+              <li
+                key={tech.name}
+                className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-dark-2 border border-slate-100"
+              >
+                <Image src={tech.src} alt="" width={40} height={40} className="h-10 w-10" />
+                <span className="text-xs font-medium text-slate-500 text-center">{tech.name}</span>
+              </li>
+            ))}
+          </ul>
         </FadeUp>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">

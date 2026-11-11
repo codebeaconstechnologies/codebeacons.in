@@ -4,13 +4,6 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import AnimatedCounter from '@/components/ui/AnimatedCounter'
-
-const stats = [
-  { value: 50, suffix: '+', label: 'Projects Delivered' },
-  { value: 30, suffix: '+', label: 'Happy Clients' },
-  { value: 10, suffix: '+', label: 'Years Experience' },
-]
 
 const profiles = [
   {
@@ -200,17 +193,15 @@ export default function HeroSection() {
               Enterprise Engineering
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08 }}
+            {/* No entrance animation: the heading must be visible in the server HTML for LCP. */}
+            <h1
               className="font-heading font-bold text-slate-900 leading-[1.1] mb-5"
               style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}
             >
               We don&apos;t just build it —
               <br />
               <span className="gradient-text">we take ownership of it.</span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 28 }}
@@ -236,7 +227,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.3 }}
-              className="flex flex-wrap gap-4 mb-12"
+              className="flex flex-wrap gap-4"
             >
               <Link
                 href="/contact"
@@ -250,22 +241,6 @@ export default function HeroSection() {
               >
                 Explore services
               </Link>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.42 }}
-              className="flex flex-wrap gap-10"
-            >
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-heading font-bold text-slate-900 text-4xl mb-0.5">
-                    <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-slate-400 text-sm">{stat.label}</div>
-                </div>
-              ))}
             </motion.div>
           </div>
 

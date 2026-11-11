@@ -3,6 +3,8 @@ import Script from 'next/script'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import SiteChrome from '@/components/layout/SiteChrome'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -142,6 +144,7 @@ const localBusinessSchema = {
     { '@type': 'Country', name: 'India' },
   ],
   serviceType: [
+    'Website Development',
     'Custom Software Development',
     '.NET Development',
     'Azure Cloud Solutions',
@@ -155,7 +158,6 @@ const localBusinessSchema = {
     'Software Architecture', 'Cloud Computing', 'Mobile Development',
   ],
   foundingDate: '2014',
-  numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 10, maxValue: 50 },
   sameAs: [
     'https://www.linkedin.com/company/code-beacons-technologies',
     'https://www.instagram.com/codebeacons',
@@ -196,7 +198,9 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtag/js?id=G-PVE4F10279"
           strategy="afterInteractive"
         />
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome navbar={<Navbar />} footer={<Footer />}>
+          {children}
+        </SiteChrome>
       </body>
     </html>
   )

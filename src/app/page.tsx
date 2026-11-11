@@ -9,10 +9,10 @@ import CTASection from '@/components/home/CTASection'
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Senior-Led Software Engineering in Pune | Code Beacons Technologies',
+    absolute: 'Website & Software Development Company in Pune | Code Beacons',
   },
   description:
-    'Code Beacons Technologies — senior-led software development, .NET & Azure engineering, and IT consulting in Pune. Every project is led by a 10+ year engineer. No juniors on client work.',
+    'Code Beacons Technologies — senior-led website development, custom software, .NET & Azure engineering, and IT consulting in Pune. Every project is led by a 10+ year engineer.',
   alternates: {
     canonical: '/',
   },

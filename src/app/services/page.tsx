@@ -165,6 +165,12 @@ export default function ServicesPage() {
                 Meet the team →
               </Link>
               <Link
+                href="/website-development-pune"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 text-slate-500 hover:border-primary/30 hover:text-primary transition-colors"
+              >
+                Website development in Pune →
+              </Link>
+              <Link
                 href="/contact"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold hover:bg-primary/20 transition-colors"
               >

@@ -11,6 +11,7 @@ const quickLinks = [
 ]
 
 const serviceLinks = [
+  { href: '/website-development-pune', label: 'Website Development Pune' },
   { href: '/services#software', label: 'Software Development' },
   { href: '/services#cloud', label: 'Cloud Solutions' },
   { href: '/services#consulting', label: 'IT Consulting' },
