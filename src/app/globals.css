@@ -7,6 +7,8 @@
   --primary-dark: #089B97;
   --primary-light: #00D4AA;
   --accent: #0D3B66;
+  --violet: #6D5DF6;
+  --coral: #FF6B57;
   --dark: #ffffff;
   --dark-2: #f8fafc;
   --dark-3: #f1f5f9;
@@ -30,9 +32,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Gradient text utility */
+/* Gradient text utility: teal into violet */
 .gradient-text {
-  background: linear-gradient(135deg, #0ABAB5 0%, #089B97 60%, #0D3B66 100%);
+  background: linear-gradient(120deg, #089B97 0%, #0ABAB5 35%, #6D5DF6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -52,7 +54,27 @@ body {
 
 /* Section spacing */
 .section {
-  padding: 6rem 0;
+  padding: 4rem 0;
+}
+@media (min-width: 1024px) {
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+/* Respect users who ask for less motion: stop decorative CSS loops */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-bob,
+  .animate-bob-delayed,
+  .animate-gradient-shift,
+  .animate-pulse,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
 }
 
 /* Prose overrides for blog content */

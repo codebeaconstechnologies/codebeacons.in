@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { services } from '@/data/services'
 import Script from 'next/script'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
@@ -30,12 +31,7 @@ type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
 const serviceOptions = [
   { value: '', label: 'Select a service' },
-  { value: 'software', label: 'Custom Software Development' },
-  { value: 'cloud', label: 'Cloud Solutions & Migration' },
-  { value: 'consulting', label: 'IT Strategy & Consulting' },
-  { value: 'security', label: 'Cybersecurity Services' },
-  { value: 'mobile', label: 'Mobile App Development' },
-  { value: 'ai', label: 'AI & Data Analytics' },
+  ...services.map((service) => ({ value: service.id, label: service.title })),
   { value: 'other', label: 'Other / Not Sure Yet' },
 ]
 

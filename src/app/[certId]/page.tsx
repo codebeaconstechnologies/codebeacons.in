@@ -58,7 +58,7 @@ export default async function CertificatePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(credentialSchema) }}
       />
 
-      <section className="relative pt-36 pb-20 bg-dark overflow-hidden min-h-screen">
+      <section className="relative pt-28 pb-14 lg:pt-32 lg:pb-16 bg-dark overflow-hidden min-h-screen">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-dark to-dark pointer-events-none" />
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-sm text-slate-400 mb-8">

@@ -111,7 +111,7 @@ export default function AboutPage() {
       />
 
       {/* Page header */}
-      <section className="relative pt-36 pb-20 bg-dark overflow-hidden">
+      <section className="relative pt-28 pb-14 lg:pt-32 lg:pb-16 bg-dark overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/30 via-dark to-dark pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeUp>

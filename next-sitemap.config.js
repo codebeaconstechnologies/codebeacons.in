@@ -18,7 +18,7 @@ module.exports = {
     '/api/*',
   ],
   additionalPaths: async () => [
-    ...['/', '/about', '/services', '/website-development-pune', '/blog', '/contact'].map((loc) => ({ loc })),
+    ...['/', '/about', '/services', '/website-development-pune', '/digital-marketing-pune', '/blog', '/contact'].map((loc) => ({ loc })),
     ...blogPosts.map((post) => ({
       loc: `/blog/${post.slug}`,
       lastmod: new Date(`${post.date}T00:00:00.000Z`).toISOString(),

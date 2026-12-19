@@ -143,7 +143,7 @@ export default function WebsiteDevelopmentPunePage() {
       />
 
       {/* Header — rendered visible on first paint (no fade-in) so it can be the LCP element */}
-      <section className="relative pt-36 pb-20 bg-dark overflow-hidden">
+      <section className="relative pt-28 pb-14 lg:pt-32 lg:pb-16 bg-dark overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/30 via-dark to-dark pointer-events-none" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <nav aria-label="Breadcrumb" className="flex justify-center items-center gap-2 text-sm text-slate-400 mb-6">
@@ -266,7 +266,12 @@ export default function WebsiteDevelopmentPunePage() {
             Need more than a website?{' '}
             <Link href="/services" className="text-primary font-semibold hover:underline">
               See our software development, cloud, and IT consulting services
-            </Link>{' '}
+            </Link>
+            ,{' '}
+            <Link href="/digital-marketing-pune" className="text-primary font-semibold hover:underline">
+              grow traffic with digital marketing and SEO
+            </Link>
+            ,{' '}
             or{' '}
             <Link href="/about" className="text-primary font-semibold hover:underline">
               learn about our team

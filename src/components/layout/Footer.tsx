@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Linkedin, Instagram, Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react'
+import { services } from '@/data/services'
 
 const quickLinks = [
   { href: '/', label: 'Home' },
@@ -10,21 +11,15 @@ const quickLinks = [
   { href: '/contact', label: 'Contact' },
 ]
 
-const serviceLinks = [
-  { href: '/website-development-pune', label: 'Website Development Pune' },
-  { href: '/services#software', label: 'Software Development' },
-  { href: '/services#cloud', label: 'Cloud Solutions' },
-  { href: '/services#consulting', label: 'IT Consulting' },
-  { href: '/services#security', label: 'Cybersecurity' },
-  { href: '/services#mobile', label: 'Mobile Apps' },
-  { href: '/services#ai', label: 'AI & Analytics' },
-]
+const serviceLinks = services.map((service) => ({ href: service.href, label: service.title }))
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-dark-2 border-t border-slate-100">
+    <footer className="bg-dark-2">
+      {/* Brand colour stripe: teal, violet, coral */}
+      <div className="h-1 bg-gradient-spectrum" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
@@ -38,7 +33,7 @@ export default function Footer() {
             />
             <p className="text-teal-700 font-medium text-sm mb-2">Lighting the Future of Technology</p>
             <p className="text-slate-500 text-sm leading-relaxed mb-5">
-              Empowering businesses with innovative software solutions and strategic IT consulting.
+              Websites, custom software, and digital marketing for growing businesses.
             </p>
             <div className="flex gap-3">
               <a

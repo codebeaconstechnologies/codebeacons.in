@@ -5,6 +5,7 @@ import './globals.css'
 import SiteChrome from '@/components/layout/SiteChrome'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import { services } from '@/data/services'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
     'cloud solutions India',
     'Code Beacons Technologies',
     'IT services Pune',
+    'digital marketing agency Pune',
+    'SEO services Pune',
   ],
   authors: [{ name: 'Code Beacons Technologies' }],
   creator: 'Code Beacons Technologies',
@@ -85,7 +88,7 @@ const organizationSchema = {
   name: 'Code Beacons Technologies',
   url: siteUrl,
   logo: `${siteUrl}/images/logo.png`,
-  description: 'Expert software development, cloud solutions, and IT consulting in Pune, India.',
+  description: 'Expert software development, cloud solutions, IT consulting, and digital marketing in Pune, India.',
   email: 'hrteam@codebeacons.in',
   telephone: '+91-8149105574',
   address: {
@@ -146,18 +149,16 @@ const localBusinessSchema = {
     { '@type': 'Country', name: 'India' },
   ],
   serviceType: [
-    'Website Development',
-    'Custom Software Development',
-    '.NET Development',
-    'Azure Cloud Solutions',
-    'React and Next.js Development',
-    'Mobile App Development',
-    'IT Consulting',
-    'Dedicated Developer Placement',
+    ...services.map((service) => service.title),
+    'Search Engine Optimization',
+    'Local SEO',
+    'Google Ads Management',
+    'Social Media Marketing',
   ],
   knowsAbout: [
     '.NET', 'Azure', 'React', 'Next.js', 'Node.js',
     'Software Architecture', 'Cloud Computing', 'Mobile Development',
+    'Search Engine Optimization', 'Digital Marketing',
   ],
   foundingDate: '2014',
   sameAs: [

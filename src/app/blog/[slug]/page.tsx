@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       {/* Header */}
-      <section className="relative pt-36 pb-12 bg-dark overflow-hidden">
+      <section className="relative pt-28 pb-10 lg:pt-32 bg-dark overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-dark to-dark pointer-events-none" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-sm text-slate-400 mb-6">

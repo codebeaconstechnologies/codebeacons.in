@@ -67,7 +67,7 @@ export default function ContactPage() {
       />
 
       {/* Hero header */}
-      <section className="relative pt-36 pb-16 bg-dark overflow-hidden">
+      <section className="relative pt-28 pb-12 lg:pt-32 lg:pb-14 bg-dark overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-dark to-dark pointer-events-none" />
         {/* Decorative teal circle */}
         <div className="absolute -top-32 -right-32 w-96 h-96 bg-primary/6 rounded-full blur-3xl pointer-events-none" />

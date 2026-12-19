@@ -6,16 +6,21 @@ Code Beacons Technologies is a software development company in Pune, Maharashtra
 
 ## What we do
 
-- Custom software development (.NET, React, Next.js, Node.js)
-- Cloud architecture and Azure solutions
-- Mobile app development (iOS, Android, React Native)
-- Database design, performance audits, and migration
-- Dedicated developer placement (one or more assessed engineers integrated into your team)
-- IT consulting and technology strategy for startups and enterprises
+- Website development: fast, SEO-ready websites and web applications (Next.js, React)
+- Custom software development (.NET, React, Next.js, Node.js), including legacy modernisation, identity and integrations, database performance audits, and LLM integration
+- Dedicated developers (one or more assessed engineers integrated into your team)
+- Digital marketing: SEO, local SEO and Google Business Profile, Google Ads, social media marketing, content marketing, and analytics setup
+- Cloud and DevOps: Azure, AWS, and Google Cloud architecture, migration, and CI/CD
+- Mobile app development (iOS, Android, React Native, Flutter)
+- UI/UX design: wireframes, prototypes, and design systems
+- QA and test automation: UI, API, load, and OWASP-based security testing
+- IT consulting and architecture reviews for startups and enterprises
 
 ## Who we work with
 
 Growth-stage startups, mid-sized product companies, and enterprise teams in fintech, edtech, healthcare, and SaaS sectors. Clients in India and internationally.
+
+Clients include Codentures, Mohini Artistry, GuruPriya Tours, Madhva Interiors, National Theatre Exchange, and OT-Sense.
 
 ## Location
 
@@ -31,6 +36,8 @@ Pimpri Chinchwad, Pune, Maharashtra 411018, India
 
 - [Home](https://codebeacons.in)
 - [Services](https://codebeacons.in/services)
+- [Website Development in Pune](https://codebeacons.in/website-development-pune)
+- [Digital Marketing & SEO in Pune](https://codebeacons.in/digital-marketing-pune)
 - [About](https://codebeacons.in/about)
 - [Blog](https://codebeacons.in/blog)
 - [Contact](https://codebeacons.in/contact)

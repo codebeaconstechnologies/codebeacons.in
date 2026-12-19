@@ -15,7 +15,10 @@ export function middleware(request: NextRequest) {
     forwardedProto === 'http' ||
     cloudflareVisitor?.includes('"scheme":"http"') === true
 
-  if (isHttp || hostname === 'www.codebeacons.in') {
+  // Local development runs over plain HTTP; never bounce it to production.
+  const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1'
+
+  if (!isLocalhost && (isHttp || hostname === 'www.codebeacons.in')) {
     const canonicalUrl = request.nextUrl.clone()
     canonicalUrl.protocol = 'https:'
     canonicalUrl.hostname = 'codebeacons.in'

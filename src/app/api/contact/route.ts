@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { verifyTurnstileToken } from '@/lib/turnstile'
+import { getServiceById } from '@/data/services'
 
 const FIELD_LIMITS = {
   firstName: 100,
@@ -90,17 +91,19 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(apiKey)
 
     const { firstName, lastName, email, phone, service, message } = fields
+    // Known form values map to the service's display name; anything else (an
+    // older form value, or 'other') is shown as sent, escaped below.
+    const serviceLabel = service
+      ? getServiceById(service)?.title ?? (service === 'other' ? 'Other / Not sure yet' : service)
+      : 'General'
     const safe = {
       name: escapeHtml(`${firstName} ${lastName}`.trim()),
       email: escapeHtml(email),
       phone: escapeHtml(phone),
-      service: escapeHtml(service),
+      service: escapeHtml(serviceLabel),
       message: escapeHtml(message),
     }
 
-    const serviceLabel = service
-      ? service.charAt(0).toUpperCase() + service.slice(1)
-      : 'General'
     // Strip line breaks so visitor input cannot add lines to the subject header.
     const subject = `New Enquiry: ${serviceLabel} — ${firstName} ${lastName}`
       .replace(/[\r\n]+/g, ' ')

@@ -3,31 +3,16 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react'
 
-const profiles = [
-  {
-    initials: 'TL',
-    title: 'Technical Lead',
-    sub: '10+ yrs .NET & Azure',
-    topColor: 'border-t-primary',
-    tags: ['.NET 3.1-10', 'Azure', 'SQL Server'],
-  },
-  {
-    initials: 'BE',
-    title: 'Backend Engineer',
-    sub: 'Assessed · 8+ yrs production',
-    topColor: 'border-t-blue-400',
-    tags: ['ASP.NET Core', 'C#', 'EF Core'],
-  },
-  {
-    initials: 'FS',
-    title: 'Full-Stack Engineer',
-    sub: 'Assessed · 7+ yrs production',
-    topColor: 'border-t-purple-400',
-    tags: ['React', 'Next.js', 'TypeScript'],
-  },
+const stats = [
+  { value: '10+', label: 'Years of engineering experience' },
+  { value: '1', label: 'Accountable lead per project' },
+  { value: '30 min', label: 'Free consultation call' },
 ]
+
+const statBorders = ['border-primary', 'border-violet', 'border-coral']
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -153,9 +138,9 @@ export default function HeroSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden bg-white">
+    <section ref={sectionRef} className="relative flex items-center overflow-hidden bg-white lg:min-h-[86vh]">
       {/* Light gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-primary/5" />
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-primary/10" />
 
       {/* Subtle grid */}
       <div
@@ -167,19 +152,19 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Soft teal glow orbs */}
-      <div className="absolute top-1/3 -left-32 w-96 h-96 bg-primary/8 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] bg-blue-100/60 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-16 right-1/4 w-56 h-56 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      {/* Soft glow orbs */}
+      <div className="absolute top-1/3 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
+      <div className="absolute -bottom-20 right-0 w-[420px] h-[420px] bg-violet/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-10 right-1/3 w-64 h-64 bg-coral/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Particle canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" aria-hidden="true" />
 
       <motion.div
         style={{ y: contentY, opacity }}
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 pt-36 w-full"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 lg:pt-32 lg:pb-20 w-full"
       >
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
 
           {/* Left: Text */}
           <div>
@@ -187,132 +172,128 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-widest mb-6"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-widest mb-6 shadow-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Enterprise Engineering
+              Software · Web · Digital Marketing
             </motion.div>
 
             {/* No entrance animation: the heading must be visible in the server HTML for LCP. */}
             <h1
-              className="font-heading font-bold text-slate-900 leading-[1.1] mb-5"
-              style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}
+              className="font-heading font-bold text-slate-900 leading-[1.08] tracking-tight mb-5"
+              style={{ fontSize: 'clamp(2.3rem, 4.6vw, 3.75rem)' }}
             >
-              We don&apos;t just build it —
-              <br />
+              We don&apos;t just build it&nbsp;—{' '}
               <span className="gradient-text">we take ownership of it.</span>
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.16 }}
-              className="text-slate-600 text-lg leading-relaxed mb-3 max-w-xl"
+              transition={{ duration: 0.55, delay: 0.12 }}
+              className="text-slate-600 text-lg leading-relaxed mb-8 max-w-xl"
             >
-              Every developer, designer, and QA engineer in our network has been through a
-              rigorous multi-stage assessment and has shipped real production systems on
-              enterprise-scale projects.
+              Assessed engineers with real production experience, led by one accountable
+              technical lead — from first call to production. Every time.
             </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.22 }}
-              className="text-slate-500 text-base mb-8 max-w-xl"
-            >
-              One accountable technical lead. From first call to production. Every time.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.3 }}
-              className="flex flex-wrap gap-4"
-            >
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-slate-900 font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20"
-              >
-                Let&apos;s talk about your project <ArrowRight size={18} />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-300 transition-colors"
-              >
-                Explore services
-              </Link>
-            </motion.div>
-          </div>
-
-          {/* Right: Engineer profile cards */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="hidden lg:flex flex-col gap-4"
-          >
-            {profiles.map((p, i) => (
-              <motion.div
-                key={p.initials}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 + i * 0.12 }}
-                className={`bg-white border border-slate-200 rounded-2xl p-5 border-t-2 ${p.topColor} shadow-sm`}
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center font-heading font-bold text-sm text-slate-700">
-                    {p.initials}
-                  </div>
-                  <div>
-                    <div className="text-slate-900 font-semibold text-sm leading-tight">{p.title}</div>
-                    <div className="text-slate-400 text-xs">{p.sub}</div>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {p.tags.map((tag) => (
-                    <span key={tag} className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.68 }}
-              className="bg-white border border-slate-200 rounded-2xl p-5 border-t-2 border-t-pink-400 shadow-sm"
+              transition={{ duration: 0.55, delay: 0.22 }}
+              className="flex flex-wrap gap-3"
             >
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center font-heading font-bold text-sm text-slate-700">
-                  DQ
-                </div>
-                <div>
-                  <div className="text-slate-900 font-semibold text-sm leading-tight">Design &amp; QA</div>
-                  <div className="text-slate-400 text-xs">Specialist network · On demand</div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {['Figma', 'Adobe XD', 'Playwright', 'k6', 'OWASP ZAP'].map((tag) => (
-                  <span key={tag} className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-slate-900 font-bold hover:bg-primary-dark hover:-translate-y-0.5 transition-all shadow-lg shadow-primary/25"
+              >
+                Let&apos;s talk about your project
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-slate-200 bg-white/70 text-slate-700 font-semibold hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                Explore services
+              </Link>
             </motion.div>
+
+            {/* Proof points */}
+            <motion.dl
+              initial="hidden"
+              animate="visible"
+              variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.35 } } }}
+              className="mt-10 grid grid-cols-3 gap-4 max-w-lg"
+            >
+              {stats.map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } }}
+                  className={`border-l-2 pl-3 ${statBorders[i % statBorders.length]}`}
+                >
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-heading font-bold text-slate-900 text-2xl leading-none mb-1">{s.value}</dd>
+                  <dd className="text-slate-500 text-xs leading-snug">{s.label}</dd>
+                </motion.div>
+              ))}
+            </motion.dl>
+          </div>
+
+          {/* Right: Image collage with floating badges */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative hidden sm:block"
+          >
+            <div className="relative rounded-[2rem] overflow-hidden aspect-[5/4] shadow-2xl shadow-slate-300/50 ring-1 ring-slate-900/5">
+              <Image
+                src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Software team collaborating on a project in a meeting"
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 90vw, 45vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-accent/40 via-transparent to-transparent" />
+            </div>
+
+            {/* Code snapshot */}
+            <div className="absolute -bottom-8 -left-6 w-44 lg:w-52 rounded-2xl overflow-hidden border-4 border-white shadow-xl animate-bob">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=500"
+                  alt="Developer writing code on a laptop"
+                  fill
+                  className="object-cover"
+                  sizes="208px"
+                />
+              </div>
+            </div>
+
+            {/* Floating badges */}
+            <div className="absolute -top-5 -left-4 lg:-left-8 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur px-4 py-3 shadow-xl shadow-slate-200/70 border border-slate-100 animate-bob-delayed">
+              <span className="w-9 h-9 rounded-xl bg-violet/15 text-violet-dark flex items-center justify-center">
+                <ShieldCheck size={18} aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-slate-900 leading-tight">Senior-led delivery</span>
+                <span className="block text-xs text-slate-500">10+ yrs .NET &amp; Azure</span>
+              </span>
+            </div>
+
+            <div className="absolute -bottom-5 right-4 lg:-right-6 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur px-4 py-3 shadow-xl shadow-slate-200/70 border border-slate-100 animate-bob">
+              <span className="w-9 h-9 rounded-xl bg-coral/15 text-coral-dark flex items-center justify-center">
+                <MapPin size={18} aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-slate-900 leading-tight">Based in Pune</span>
+                <span className="block text-xs text-slate-500">Pimpri Chinchwad</span>
+              </span>
+            </div>
           </motion.div>
 
         </div>
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-400 flex flex-col items-center gap-1"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-      >
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
-        <ChevronDown size={16} />
       </motion.div>
     </section>
   )
